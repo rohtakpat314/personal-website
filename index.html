@@ -21,7 +21,6 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="sky.css" />
-  <link rel="stylesheet" href="sling.css" />
   <style>
   :root {
     --bg:          #7ec4ef;
@@ -513,7 +512,6 @@
     <button class="s-link" data-section="experience" onclick="scrollToSection('experience')">Experience</button>
     <button class="s-link" data-section="education" onclick="scrollToSection('education')">Coursework</button>
     <button class="s-link" data-section="skills" onclick="scrollToSection('skills')">Skills</button>
-    <button class="s-link" data-section="play" onclick="scrollToSection('play')">Play</button>
     <button class="s-link" data-section="contact" onclick="scrollToSection('contact')">Contact</button>
   </nav>
   <div class="sb-socials">
@@ -852,32 +850,40 @@
             </div>
             <div class="cw-node">
               <div class="cw-row-top">
-                <span class="cw-code">CS 532</span>
-                <span class="cw-name">Matrix Methods in Machine Learning</span>
+                <span class="cw-code">ECE 551</span>
+                <span class="cw-name">Digital Systems Design &amp; Synthesis</span>
                 <span class="cw-cred">3 cr</span>
                 <span class="cw-badge">Planned</span>
               </div>
             </div>
             <div class="cw-node">
               <div class="cw-row-top">
-                <span class="cw-code">MATH 431</span>
-                <span class="cw-name">Introduction to the Theory of Probability</span>
+                <span class="cw-code">CS 400</span>
+                <span class="cw-name">Programming III</span>
                 <span class="cw-cred">3 cr</span>
+                <span class="cw-badge">Planned</span>
+              </div>
+            </div>
+            <div class="cw-node">
+              <div class="cw-row-top">
+                <span class="cw-code">ECE 342</span>
+                <span class="cw-name">Electronic Circuits II</span>
+                <span class="cw-cred">3 cr</span>
+                <span class="cw-badge">Planned</span>
+              </div>
+            </div>
+            <div class="cw-node">
+              <div class="cw-row-top">
+                <span class="cw-code">ECE 317</span>
+                <span class="cw-name">Sensors Laboratory</span>
+                <span class="cw-cred">1 cr</span>
                 <span class="cw-badge">Planned</span>
               </div>
             </div>
             <div class="cw-node">
               <div class="cw-row-top">
                 <span class="cw-code">ECE 235</span>
-                <span class="cw-name">Intro to Solid State Electronics</span>
-                <span class="cw-cred">3 cr</span>
-                <span class="cw-badge">Planned</span>
-              </div>
-            </div>
-            <div class="cw-node">
-              <div class="cw-row-top">
-                <span class="cw-code">ECE 551</span>
-                <span class="cw-name">Digital System Design and Synthesis</span>
+                <span class="cw-name">Quantum and Solid State Physics</span>
                 <span class="cw-cred">3 cr</span>
                 <span class="cw-badge">Planned</span>
               </div>
@@ -919,16 +925,6 @@
     </div>
   </section>
 
-  <!-- PLAY -->
-  <section id="play" data-section="play">
-    <div class="container">
-      <p class="sec-label">Play</p>
-      <h2 class="sec-heading">Sling</h2>
-      <p class="gate-lead">A positive charge starts at rest. Set the three slots and sling it into the cup. Come in too fast and it flies straight through.</p>
-      <div id="sling-game"></div>
-    </div>
-  </section>
-
   <!-- CONTACT -->
   <section id="contact" data-section="contact">
     <div class="container">
@@ -961,7 +957,6 @@
 </main>
 
 <script src="sky.js"></script>
-<script src="sling.js"></script>
 <script>
   // ── Scroll to section ─────────────────────────
   function scrollToSection(id) {
