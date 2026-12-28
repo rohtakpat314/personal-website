@@ -4,14 +4,24 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0d0b09">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%230d0b09'/><text x='50%25' y='56%25' dominant-baseline='middle' text-anchor='middle' font-family='Georgia,serif' font-size='15' fill='%23f1ebdf'>RP</text></svg>">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png">
+<link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="canonical" href="https://rohtakpatwardhan.com/">
 <meta property="og:title" content="Rohtak Patwardhan">
-<meta property="og:description" content="Computer architecture, FPGA, embedded hardware. EE &amp; CS, UW-Madison 2028.">
+<meta property="og:description" content="Rohtak Patwardhan is an EE student at UW-Madison with experience and interest in FPGAs and computer architecture">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://rohtakpatwardhan.com">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://rohtakpatwardhan.com/brand_assets/og-dark.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Rohtak Patwardhan — computer architecture, FPGA, embedded hardware">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://rohtakpatwardhan.com/brand_assets/og-dark.png">
 <title>Rohtak Patwardhan</title>
-<meta name="description" content="Rohtak Patwardhan. Computer architecture, FPGA and embedded hardware. EE and CS at UW–Madison.">
+<meta name="description" content="Rohtak Patwardhan is an EE student at UW-Madison with experience and interest in FPGAs and computer architecture">
 <script>document.documentElement.classList.add('js')</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -42,10 +52,15 @@ h2 { margin-bottom:.35rem; color:var(--mute); }
 
 ul { list-style:none; }
 li { border-top:1px solid var(--line); }
-.work a { display:block; padding:.85rem 0; transition:color .4s var(--ease); }
+.work a { display:flex; align-items:baseline; gap:1rem; padding:.85rem 0;
+  transition:color .4s var(--ease); }
 .work:hover a { color:var(--mute); }
 .work a:hover, .work a:focus-visible { color:var(--fg); }
+.work span:first-child { flex:1 1 auto; }
 .work em { font-style:normal; color:var(--mute); }
+.go { flex:none; color:var(--mute); opacity:0; transform:translateX(-5px);
+  transition:opacity .35s var(--ease), transform .45s var(--ease); }
+.work a:hover .go, .work a:focus-visible .go { opacity:1; transform:none; }
 
 .index li, dl > div { display:grid; grid-template-columns:11.5rem minmax(0,1fr) auto;
   gap:.15rem 1.25rem; align-items:baseline; padding:.8rem 0; }
@@ -63,52 +78,85 @@ dt { color:var(--mute); }
   border-top:1px solid var(--line); color:var(--mute); }
 .contact .u:hover, .contact .u:focus-visible { color:var(--fg); }
 
-.js .r { opacity:0; transform:translateY(12px); transition:opacity .9s var(--ease), transform .9s var(--ease); }
-.js .r.in { opacity:1; transform:none; }
+/* ── masked line reveal: text travels up from behind a clip ── */
+.mask { display:block; overflow:hidden; padding-bottom:.1em; margin-bottom:-.1em; }
+.mask > span { display:block; }
+@keyframes lift { from { transform:translateY(105%); } to { transform:none; } }
+.js .hero .mask > span { animation:lift .95s var(--ease) both; }
+.js .hero h1 .mask > span { animation-delay:.05s; }
+.js .hero .mono .mask > span { animation-delay:.16s; }
+.js .r h2 .mask > span { transform:translateY(105%); transition:transform .8s var(--ease); }
+.js .r.in h2 .mask > span { transform:none; }
+
+/* ── rows: fade up, light stagger ───────── */
+.js .r .reveal { opacity:0; transform:translateY(8px);
+  transition:opacity .65s var(--ease) var(--d,0ms), transform .65s var(--ease) var(--d,0ms); }
+.js .r.in .reveal { opacity:1; transform:none; }
+.js .r h2.reveal { opacity:1; transform:none; }
+
+/* ── hero drifts a little slower than the page ── */
+.js .hero { will-change:transform; transform:translateY(var(--drift,0px)); }
+
+/* ── hover: title travels, hairline sweeps under ── */
+.work a { position:relative; }
+.work a::after { content:""; position:absolute; left:0; right:0; bottom:0; height:1px;
+  background:var(--fg); opacity:.35; transform:scaleX(0); transform-origin:0 50%;
+  transition:transform .55s var(--ease); }
+.work a:hover::after, .work a:focus-visible::after { transform:scaleX(1); }
+.work a > span:first-child { transition:transform .45s var(--ease); }
+.work a:hover > span:first-child, .work a:focus-visible > span:first-child { transform:translateX(5px); }
+
 @media (max-width:620px) {
   .index li, dl > div { grid-template-columns:minmax(0,1fr); gap:.1rem; }
   .index span.mono, .index a.mono { text-align:left; }
 }
+
+/* ── quiet cross-fade between pages ──────── */
+@view-transition { navigation: auto; }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration:.28s; }
+
 @media (prefers-reduced-motion:reduce) {
-  .js .r { opacity:1; transform:none; transition:none; }
-  .u, .work a { transition:none; }
+  .js .r .reveal, .js .hero .mask > span, .js .r h2 .mask > span,
+  .work a > span:first-child, .work a::after { opacity:1; transform:none; transition:none; animation:none; }
+  .js .hero { transform:none; }
+  .u, .work a, .go { transition:none; }
+  ::view-transition-old(root), ::view-transition-new(root) { animation-duration:1ms; }
 }
 </style>
 </head>
 <body>
 
 <header class="hero">
-  <h1>Rohtak Patwardhan</h1>
-  <p>Computer architecture, FPGA, embedded hardware</p>
-  <p class="mono">EE &amp; CS &middot; UW&ndash;Madison &rsquo;28</p>
+  <h1><span class="mask"><span>Rohtak Patwardhan</span></span></h1>
+  <p class="mono"><span class="mask"><span>EE &amp; CS &middot; UW&ndash;Madison &rsquo;28</span></span></p>
 </header>
 
 <main>
   <section class="r" id="projects">
-    <h2 class="mono">Projects</h2>
+    <h2 class="mono"><span class="mask"><span>Projects</span></span></h2>
     <ul class="work">
-      <li><a href="projects/riscv-cpu.html">RISC-V single-cycle CPU</a></li>
-      <li><a href="projects/axi-matrix.html">Gemm</a></li>
-      <li><a href="projects/instrument-bridge.html">Multi-protocol instrument bridge</a></li>
-      <li><a href="projects/cim-accelerator.html">Synapse</a></li>
-      <li><a href="projects/datasheet-to-driver.html">Datasheet to driver</a></li>
+      <li><a href="projects/riscv-cpu.html"><span>RISC-V single-cycle CPU</span><span class="go" aria-hidden="true">&rarr;</span></a></li>
+      <li><a href="projects/axi-matrix.html"><span>Gemm</span><span class="go" aria-hidden="true">&rarr;</span></a></li>
+      <li><a href="projects/instrument-bridge.html"><span>Multi-protocol instrument bridge</span><span class="go" aria-hidden="true">&rarr;</span></a></li>
+      <li><a href="projects/cim-accelerator.html"><span>Synapse</span><span class="go" aria-hidden="true">&rarr;</span></a></li>
+      <li><a href="projects/datasheet-to-driver.html"><span>Datasheet to driver</span><span class="go" aria-hidden="true">&rarr;</span></a></li>
     </ul>
   </section>
 
   <section class="r" id="experience">
-    <h2 class="mono">Experience</h2>
+    <h2 class="mono"><span class="mask"><span>Experience</span></span></h2>
     <ul class="index">
       <li><strong><a class="u" href="https://www.xes-inc.com/" target="_blank" rel="noopener">Extreme Engineering Solutions</a></strong><p>Associate Embedded Hardware Engineer, co-op</p><span class="mono">Incoming</span></li>
-      <li><strong><a class="u" href="https://www.insightwisconsin.org/" target="_blank" rel="noopener">Insight Wisconsin</a></strong><p>FES Hardware Co-Lead. Leading a 10+ member team on board design for a lower-limb stimulation device.</p><span class="mono">2025 &mdash; Present</span></li>
-      <li><strong><a class="u" href="https://ye.ece.wisc.edu/" target="_blank" rel="noopener">Network Security &amp; Communications Lab</a></strong><p>Undergraduate research: TI mmWave radar and signal processing.</p><span class="mono">2025 &mdash; Present</span></li>
-      <li><strong><a class="u" href="https://badgersolarracing.org/" target="_blank" rel="noopener">Badger Solar Racing</a></strong><p>Low voltage team: PCB design, CAN cabling, board bring-up.</p><span class="mono">2025 &mdash; Present</span></li>
-      <li><strong><a class="u" href="https://www.linkedin.com/company/wisconsin-tech-consulting" target="_blank" rel="noopener">Wisconsin Tech Consulting</a></strong><p>VP of Recruiting since December 2026.</p><span class="mono">2026 &mdash; Present</span></li>
+      <li><strong><a class="u" href="https://www.insightwisconsin.org/" target="_blank" rel="noopener">Insight Wisconsin</a></strong><p>FES Hardware Co-Lead. Leading a 10+ member team on board design for a lower-limb stimulation device.</p><span class="mono">Sep 2025 &mdash; Present</span></li>
+      <li><strong><a class="u" href="https://www.linkedin.com/company/wisconsin-tech-consulting" target="_blank" rel="noopener">Wisconsin Tech Consulting</a></strong><p>VP of Recruiting since December 2026.</p><span class="mono">Sep 2026 &mdash; Present</span></li>
+      <li><strong><a class="u" href="https://badgersolarracing.org/" target="_blank" rel="noopener">Badger Solar Racing</a></strong><p>Low voltage team: PCB design, CAN cabling, board bring-up.</p><span class="mono">Sep 2025 &mdash; Sep 2026</span></li>
+      <li><strong><a class="u" href="https://ye.ece.wisc.edu/" target="_blank" rel="noopener">Network Security &amp; Communications Lab</a></strong><p>Undergraduate research: TI mmWave radar and signal processing.</p><span class="mono">Feb 2026 &mdash; May 2026</span></li>
       <li><strong><a class="u" href="https://www.tiktok.com/@chinchilla.fpga" target="_blank" rel="noopener">chinchilla.fpga</a></strong><p>Creator. FPGA content on TikTok.</p><a class="mono u" href="https://www.tiktok.com/@chinchilla.fpga" target="_blank" rel="noopener">Watch</a></li>
     </ul>
   </section>
 
   <section class="r" id="skills">
-    <h2 class="mono">Skills</h2>
+    <h2 class="mono"><span class="mask"><span>Skills</span></span></h2>
     <dl>
       <div><dt class="mono">Languages</dt><dd>SystemVerilog &middot; Verilog &middot; C &middot; C++ &middot; Python &middot; Tcl &middot; MATLAB &middot; RISC-V and IA-32 assembly</dd></div>
       <div><dt class="mono">FPGA</dt><dd>Quartus Prime &middot; Vivado &middot; ModelSim &middot; Icarus &middot; GTKWave &middot; SVA &middot; Static timing analysis</dd></div>
@@ -125,12 +173,43 @@ dt { color:var(--mute); }
 </nav>
 
 <script>
+(function () {
+  document.querySelectorAll('.r').forEach(function (sec) {
+    var kids = sec.matches('.contact')
+      ? sec.querySelectorAll('a')
+      : sec.querySelectorAll('h2, li, dl > div');
+    kids.forEach(function (el, i) {
+      el.classList.add('reveal');
+      el.style.setProperty('--d', i * 40 + 'ms');
+    });
+  });
+
   if ('IntersectionObserver' in window) {
-    const io = new IntersectionObserver(es => es.forEach(e => {
-      if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
-    }), { threshold: 0.06, rootMargin: '0px 0px -5% 0px' });
-    document.querySelectorAll('.r').forEach(el => io.observe(el));
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.06, rootMargin: '0px 0px -5% 0px' });
+    document.querySelectorAll('.r').forEach(function (el) { io.observe(el); });
+  } else {
+    document.querySelectorAll('.r').forEach(function (el) { el.classList.add('in'); });
   }
+
+  /* hero drifts up at ~0.3x scroll speed, until it is off screen */
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    var hero = document.querySelector('.hero'), queued = false;
+    var drift = function () {
+      queued = false;
+      var y = scrollY;
+      if (y > hero.offsetHeight + 200) return;
+      hero.style.setProperty('--drift', (y * 0.3).toFixed(1) + 'px');
+    };
+    addEventListener('scroll', function () {
+      if (!queued) { queued = true; requestAnimationFrame(drift); }
+    }, { passive: true });
+    drift();
+  }
+})();
 </script>
 </body>
 </html>

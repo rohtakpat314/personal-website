@@ -1,4 +1,9 @@
 /* Project pages — matches the homepage: warm obsidian, hairlines, serif title, mono labels. */
+@view-transition { navigation: auto; }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration:.28s; }
+@media (prefers-reduced-motion:reduce) {
+  ::view-transition-old(root), ::view-transition-new(root) { animation-duration:1ms; }
+}
 :root {
   --bg:#0d0b09; --fg:#f1ebdf; --mute:#978f82; --line:#29251f; --surface:#141210;
   --ease:cubic-bezier(.22,1,.36,1);
