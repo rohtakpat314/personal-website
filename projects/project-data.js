@@ -559,13 +559,267 @@ line_editor.c  ->  command.c  ->  bus.h  ->  bus_pico.c
     slug: 'cim-accelerator',
     file: 'cim-accelerator.html',
     title: 'Synapse',
-    summary: 'In progress. An FPGA compute-in-memory project: the weights stay next to the multiply-accumulate instead of being fetched from external memory.',
-    tools: ['SystemVerilog', 'Cyclone V', 'Quartus Prime', 'Block RAM', 'STM32', 'AXI4-Lite'],
-    status: 'In progress',
-    github: 'https://github.com/rohannuthi7/Synapse',
+    summary: 'An 8x8 grid of light cells reads a handwritten digit. Ten weighted sums on an FPGA decide which digit it is.',
+    tools: ['SystemVerilog', 'DE1-SoC', 'Quartus Prime', 'UART', 'Python', 'FastAPI', 'TypeScript'],
+    status: null,
+    github: 'https://github.com/rohtakpat314/Synapse',
     docs: [],
     overview: [],
-    sections: [],
+    sections: [
+      {
+        title: 'Overview',
+        blocks: [
+          { p: 'Identify a digit, 0 through 9, from an 8x8 grid of light cells. Each cell is an unsigned brightness, 0 through 255. Each digit owns a signed weight for every cell. The digit with the largest sum of brightness times weight is the prediction.' },
+          { code: 'light on a cell  ->  one brightness byte  ->  ten weighted sums  ->  the winning digit' },
+          { p: 'The sensing happens in a small analog circuit on each cell. The multiply and the sum happen after those bytes exist. The weights live in memory, and the same stored weights are reused for the next frame.' },
+        ],
+      },
+      {
+        title: 'Datapath',
+        blocks: [
+          { p: 'Software owns the frame and the weights. The register file is that frame: 64 unsigned bytes, one brightness per cell. Each digit has its own 64 weights, so memory holds 10 x 64 = 640 weights. A UART link is the bridge. The host writes the brightnesses into an 8x8 register file and writes each digit\'s weights into W0 through W9.' },
+          { p: 'score.sv computes x[i] * w[i] for one digit. The 64 products then fold down an adder tree.' },
+          { table: {
+            headers: ['Stage', 'Adders', 'What they combine'],
+            rows: [
+              ['L0', '32', '64 products, taken in pairs'],
+              ['L1', '16', 'the 32 pair-sums'],
+              ['L2', '8', ''],
+              ['L3', '4', ''],
+              ['L4', '2', ''],
+              ['L5', '1', 'the score for that digit'],
+            ],
+          } },
+          { p: 'Ten passes through that sum produce s0 through s9. The largest score is the prediction. A tie stays a tie.' },
+          { subhead: 'Why the accumulator is 22 bits' },
+          { p: 'Each weight is a signed 8-bit number, from -128 to 127. One product fits in signed 16 bits, since 255 x -128 = -32,640. Sixty-four of those products reach -2,088,960, so the accumulator is signed 22-bit. Each sum is sign-extended into a 32-bit integer and sent as four UART bytes, because a UART frame only holds eight data bits.' },
+        ],
+      },
+      {
+        title: 'The cell',
+        blocks: [
+          { p: 'The brightness comes from one analog circuit per cell. The weight is not in this circuit. The LDR sets the level, and the byte that enters score.sv keeps that level, from 0 through 255.' },
+          { code: `Vdd
+ |
+LDR                        resistance falls when the cell is lit
+ |
+ +- VL -- C ------ GND     holds the voltage
+ |        Rb ----- GND     sets the dark level
+ |        Reset -- GND     clears the cell before the next frame
+ |
+Rser
+ |
+ +-------- (+) comparator
+ |         (-) comparator  = VTH
+Rh
+ |
+ x                         unsigned byte, 0 through 255, from VL` },
+          { code: 'VL = Vdd * Rb / (Rb + LDR)' },
+          { table: {
+            plain: true,
+            headers: ['Part', 'What it does'],
+            rows: [
+              ['LDR, Rb', 'A divider. Light lowers the LDR resistance, so VL rises. Darkness makes VL fall toward 0.'],
+              ['C', 'Holds VL and slows the edges, so a brief shadow does not change the byte by itself.'],
+              ['Reset', 'Shorts C to ground before the next frame, so a cell that was bright can return to 0.'],
+              ['Comparator', 'Vo is 1 when VL is above VTH, and 0 otherwise. The score uses the brightness byte rather than this one-bit Vo.'],
+              ['Rh, Rser', 'A little of Vo shifts the threshold, so once the bit is 1 it takes a slightly lower voltage to fall back to 0. The bit does not chatter.'],
+            ],
+          } },
+          { subhead: 'One frame' },
+          { list: [
+            'Close Reset. Every capacitor is forced to ground.',
+            'Open Reset. Light on each LDR starts charging that cell\'s C.',
+            'Wait the same settle time on every frame, long enough for the dimmest stroke that should still count.',
+            'Sample all 64 cells into unsigned bytes x[0] through x[63].',
+            'Compute the ten scores and send them back with the winning digit.',
+          ] },
+        ],
+      },
+      {
+        title: 'Score',
+        blocks: [
+          { p: 'Number the cells in row-major order, so cell 0 is the first byte. For digit d the score is the sum of every weight times its brightness.' },
+          { code: 'score(d) = SUM over i = 0..63 of w(d, i) * x(i)' },
+          { p: 'x(i) is an unsigned byte, 0 through 255. w(d, i) is a signed byte, -128 through 127. A dark cell adds nothing, because its brightness is 0. A brighter cell adds a larger share of the weight. Negative weights are allowed, so a bright cell can vote against a digit. A cell that is bright only for an 8 carries a large positive weight on 8 and a small or negative weight on the digits that are dark there.' },
+          { code: `x        =  [ 200,  0,  50 ]
+w(0)     =  [   1,  1,  -1 ]     score(0) = 200*1 + 0*1 + 50*(-1) = 150
+w(1)     =  [   1, -1,   1 ]     score(1) = 200*1 + 0*(-1) + 50*1 = 250` },
+          { p: 'The middle cell is dark, so its weights add nothing. The third cell is partly bright, which counts for digit 1 and against digit 0. The prediction is 1.' },
+        ],
+      },
+      {
+        title: 'Software to hardware',
+        blocks: [
+          { p: 'The browser is TypeScript. It posts the picture to a Python FastAPI server, and that server is the side that opens the serial port. One USB cable runs from the laptop to a USB-UART adapter, commonly an FT232, CP2102 or CH340. The adapter is the only translator: Python speaks bytes, and the FPGA speaks a pin that sits high or low.' },
+          { table: {
+            headers: ['Adapter', 'FPGA, DE1-SoC GPIO_0', 'Quartus pin', 'What moves'],
+            rows: [
+              ['TX', 'rx', 'PIN_AC18', 'FRAME and WEIGHTS, into the board'],
+              ['RX', 'tx', 'PIN_Y17', 'RESULT, back to Python'],
+              ['GND', 'GND', '', 'shared 0 V, no bits'],
+            ],
+          } },
+          { p: 'The adapter is 3.3 V, and its 5 V pin stays unconnected. The 50 MHz clock is already on the board at PIN_AF14. The USB-Blaster is a second cable and only loads the bitstream.' },
+          { specs: [
+            { label: 'Line', value: '115200 baud, 8 data bits, no parity, 1 stop bit, least-significant bit first' },
+            { label: 'One bit', value: '434 clocks of the 50 MHz clock, 8.68 us' },
+            { label: 'One byte', value: 'A low start bit, eight data bits and a high stop bit: 10 bit-times, 86.8 us' },
+            { label: 'FRAME', value: '64 bytes, one per cell. With sync, opcode, length and checksum: 68 bytes, 5.9 ms' },
+            { label: 'WEIGHTS', value: 'One digit byte plus 64 signed weights. Ten packets: 690 bytes, 59.9 ms' },
+            { label: 'RESULT', value: '46 bytes, 4.0 ms' },
+          ] },
+          { p: 'The weights are loaded once and then kept, so each later picture is just the 64-byte frame.' },
+          { table: {
+            plain: true,
+            headers: ['File', 'What it does'],
+            rows: [
+              ['rtl/uart_rx.sv', 'Samples rx into bytes'],
+              ['rtl/score.sv', 'Multiplies one digit'],
+              ['rtl/uart_tx.sv', 'Drives tx one byte at a time'],
+              ['rtl/synapse_top.sv', 'Where those three meet the pins'],
+            ],
+          } },
+        ],
+      },
+      {
+        title: 'Outputs',
+        blocks: [
+          { table: {
+            headers: ['Output', 'What it is'],
+            rows: [
+              ['Brightness', 'The 8x8 image, one unsigned byte per cell'],
+              ['Scores', 'Ten 22-bit sums, sent as ten little-endian 32-bit integers'],
+              ['Digit', 'The winner of those scores. A tie is reported as a tie.'],
+            ],
+          } },
+        ],
+      },
+      {
+        title: 'Where it stops working',
+        blocks: [
+          { p: 'The weights come from example digits and are then held fixed. The grid is reliable when one digit fills it, stays centered, and is much brighter than an empty cell. It classifies the pattern already sitting on the cells. It does not search a page for a digit.' },
+          { list: [
+            'The same cells stop lining up with the weights when the digit is shifted by a cell, drawn larger or smaller than the examples, or drawn with a much thicker or thinner stroke',
+            'A hand the weights never saw',
+            'Ambient light, which raises empty cells above 0',
+            'An 8 and a 0 differ by only a few middle cells, so one cell whose brightness is far from the examples can swap the winner',
+            'The weights have to be trained on brightnesses from 0 through 255, since a weight chosen for a lit-or-dark cell gets multiplied by as much as 255',
+          ] },
+        ],
+      },
+    ],
+    highlights: [],
+    visuals: [],
+  },
+
+  'datasheet-to-driver': {
+    num: '05',
+    slug: 'datasheet-to-driver',
+    file: 'datasheet-to-driver.html',
+    title: 'Datasheet to driver',
+    summary: 'A sensor datasheet PDF goes in and a tested FPGA driver comes out. Claude reads the registers, and the tool writes the SystemVerilog, simulates it and builds a bitstream.',
+    tools: ['Python', 'SystemVerilog', 'Icarus Verilog', 'Quartus Prime', 'I2C', 'SPI', 'UART', 'iCEBreaker', 'DE1-SoC'],
+    status: null,
+    github: 'https://github.com/rohtakpat314/datasheet-to-driver',
+    docs: [
+      { label: 'Benchmark', href: 'https://github.com/rohtakpat314/datasheet-to-driver/blob/main/BENCHMARK.md' },
+      { label: 'Hardware guide', href: 'https://github.com/rohtakpat314/datasheet-to-driver/blob/main/docs/hardware.md' },
+    ],
+    overview: [],
+    sections: [
+      {
+        title: 'Overview',
+        blocks: [
+          { p: 'Give it a sensor\'s datasheet, get a tested FPGA driver. The tool does four things in about two minutes.' },
+          { list: [
+            'Reads the datasheet. Claude finds every register, and each value comes with a quote from the PDF that is checked against the file.',
+            'Writes the driver in SystemVerilog, plus a C header.',
+            'Tests the driver in simulation, against a model of the chip.',
+            'Builds it for the iCEBreaker or the DE1-SoC FPGA board.',
+          ] },
+          { p: 'A full build, with every step passing, takes 14 seconds.' },
+        ],
+      },
+      {
+        title: 'Results',
+        blocks: [
+          { p: 'Tested on five chips from five vendors: Bosch BME280, Analog Devices ADXL345, ST LIS3DH, Microchip MCP23017 and Texas Instruments TMP117.' },
+          { table: {
+            headers: ['Measure', 'Result'],
+            rows: [
+              ['Register details correct', '563 of 563'],
+              ['Quotes found word for word in the PDF', '383 of 383'],
+              ['Cost per datasheet', 'about $0.65'],
+            ],
+          } },
+        ],
+      },
+      {
+        title: 'Why the output can be trusted',
+        blocks: [
+          { list: [
+            'Every value has proof. If a quote is not in the PDF, the value is flagged.',
+            'Mistakes stop the build. A wrong register name, or a value that is too big, gives a one-line error.',
+            'It finds datasheet errors. It caught real mistakes in the Bosch and Analog Devices datasheets.',
+            'Same input, same output. Every run makes exactly the same code.',
+          ] },
+          { p: 'The report is one web page that works offline. Clicking a register shows its bits, the value the driver writes, and the datasheet quote behind it. A to-check list collects anything worth a second look.' },
+        ],
+      },
+      {
+        title: 'Scope',
+        blocks: [
+          { table: {
+            headers: ['Works', 'Not yet'],
+            rows: [
+              ['I2C and SPI', 'Registers bigger than 16 bits'],
+              ['8-bit and 16-bit registers', 'Waiting for a status bit or interrupt'],
+              ['Reading up to 255 registers at once', 'FIFO streaming'],
+              ['Delays, up to 256 steps', 'SPI commands longer than 1 byte'],
+            ],
+          } },
+          { p: 'If a chip needs something that does not work yet, the result is an error rather than a broken driver.' },
+        ],
+      },
+      {
+        title: 'What is tested',
+        blocks: [
+          { p: 'In simulation, for all five chips: the driver sends the right data, only writes bits it is allowed to, and stays within the chip\'s speed limit. Every design runs faster than 50 MHz and uses under 10% of the FPGA. There are 109 tests, and none of them need an API key.' },
+          { p: 'It has not been tested on a real board yet. Some problems only show up on real hardware.' },
+        ],
+      },
+      {
+        title: 'Using it',
+        blocks: [
+          { code: `git clone https://github.com/rohtakpat314/datasheet-to-driver
+cd datasheet-to-driver
+python -m venv .venv
+.venv\\Scripts\\pip install -e .
+
+.\\d2d doctor          # check your setup
+.\\d2d build bme280    # build a driver for an included chip
+.\\d2d report          # see what was found in the datasheet` },
+          { p: 'On Mac or Linux, use .venv/bin/pip and .venv/bin/d2d. The included chips need no API key. For a new sensor, point it at the PDF and then check the report.' },
+          { code: `.\\d2d build datasheets/mychip.pdf    # read, write, test and build
+.\\d2d report mychip                  # check what was found` },
+          { p: 'To change a setting, edit the driver\'s JSON and build again. That path does not call the API.' },
+          { code: '{"write": "CTRL_REG1", "fields": {"ODR": 5}}' },
+          { table: {
+            plain: true,
+            headers: ['Folder', 'What is in it'],
+            rows: [
+              ['extract/', 'Reads datasheets'],
+              ['gen/', 'Writes the driver code'],
+              ['rtl/', 'I2C, SPI and UART blocks, and the board files'],
+              ['sim/', 'Simulation tests and chip models'],
+              ['d2d/', 'The d2d command and report'],
+            ],
+          } },
+        ],
+      },
+    ],
+    highlights: [],
     visuals: [],
   },
 };
@@ -575,4 +829,5 @@ const PROJECT_ORDER = [
   'axi-matrix',
   'instrument-bridge',
   'cim-accelerator',
+  'datasheet-to-driver',
 ];

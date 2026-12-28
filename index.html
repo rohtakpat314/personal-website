@@ -1,1024 +1,136 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Rohtak Patwardhan</title>
-  <meta name="description" content="Rohtak Patwardhan, EE & CS student at UW–Madison. Computer architecture, RTL design, FPGA verification, embedded systems, and AXI4-Lite accelerator work." />
-  <meta property="og:title" content="Rohtak Patwardhan" />
-  <meta property="og:description" content="EE & CS @ UW–Madison. Computer architecture, RTL design, FPGA verification, and embedded systems." />
-  <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://rohtakpatwardhan.com" />
-  <meta property="og:image" content="https://rohtakpatwardhan.com/brand_assets/og-image.png" />
-  <meta property="og:image:width" content="1200" />
-  <meta property="og:image:height" content="630" />
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Rohtak Patwardhan" />
-  <meta name="twitter:description" content="EE & CS @ UW–Madison. Computer architecture, RTL design, FPGA verification, and embedded systems." />
-  <meta name="twitter:image" content="https://rohtakpatwardhan.com/brand_assets/og-image.png" />
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='20' fill='%235aaee8'/><rect y='20' width='32' height='12' fill='%234cba3e'/><text x='50%25' y='42%25' dominant-baseline='middle' text-anchor='middle' font-family='Georgia,serif' font-size='11' font-weight='600' fill='%23142033'>RP</text></svg>" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="sky.css" />
-  <style>
-  :root {
-    --bg:          #7ec4ef;
-    --sb-bg:       transparent;
-    --surface:     transparent;
-    --surface-2:   #d4eef9;
-    --border:      rgba(20, 50, 80, 0.16);
-    --border-2:    rgba(20, 50, 80, 0.28);
-    --accent:      #2f8a28;
-    --accent-b:    #2f8a28;
-    --accent-dim:  transparent;
-    --accent-glow: transparent;
-    --text:        #142033;
-    --text-2:      #1c3348;
-    --text-3:      #2c4a66;
-    --green:       #2f8a28;
-    --sb-w:        0px;
-    --bar-h:       4.6rem;
-  }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0d0b09">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%230d0b09'/><text x='50%25' y='56%25' dominant-baseline='middle' text-anchor='middle' font-family='Georgia,serif' font-size='15' fill='%23f1ebdf'>RP</text></svg>">
+<meta property="og:title" content="Rohtak Patwardhan">
+<meta property="og:description" content="Computer architecture, FPGA, embedded hardware. EE &amp; CS, UW-Madison 2028.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://rohtakpatwardhan.com">
+<meta name="twitter:card" content="summary">
+<title>Rohtak Patwardhan</title>
+<meta name="description" content="Rohtak Patwardhan. Computer architecture, FPGA and embedded hardware. EE and CS at UW–Madison.">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Inter:wght@300;400&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+:root { --bg:#0d0b09; --fg:#f1ebdf; --mute:#978f82; --line:#29251f;
+  --ease:cubic-bezier(.22,1,.36,1); --mono:"JetBrains Mono",ui-monospace,monospace; }
+* { box-sizing:border-box; margin:0; padding:0; }
+body { background:var(--bg); color:var(--fg); font:300 .925rem/1.65 Inter,system-ui,sans-serif; -webkit-font-smoothing:antialiased; }
+a { color:inherit; text-decoration:none; }
+:focus-visible { outline:1px solid var(--fg); outline-offset:6px; }
+.u { display:inline-block; padding-bottom:.25rem;
+  background:linear-gradient(currentColor,currentColor) 0 100% / 0 1px no-repeat;
+  transition:background-size .6s var(--ease), color .4s var(--ease); }
+.u:hover, .u:focus-visible { background-size:100% 1px; }
+.mono { font:400 .67rem/1.7 var(--mono); letter-spacing:.14em; text-transform:uppercase; }
+.mute { color:var(--mute); }
 
-  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body > * { width:min(100% - 3rem,40rem); margin-inline:auto; }
 
-  html { scroll-behavior: smooth; }
-  body {
-    background: linear-gradient(180deg, var(--sky-top) 0%, var(--sky-mid) 56%, var(--sky-bottom) 100%);
-    background-attachment: fixed;
-    color: var(--text);
-    font-family: 'Source Serif 4', Georgia, serif; font-size: 17.5px;
-    line-height: 1.6; -webkit-font-smoothing: antialiased; overflow-x: hidden;
-    padding-bottom: 0;
-  }
-  ::selection { background: #d7f5c8; color: var(--text); }
-  #about { background: transparent; }
-  #education { padding: 4rem 0; }
-  ::-webkit-scrollbar { width: 3px; }
-  ::-webkit-scrollbar-track { background: var(--bg); }
-  ::-webkit-scrollbar-thumb { background: var(--border-2); border-radius: 2px; }
+.hero { padding:clamp(4rem,11vh,6.5rem) 0 clamp(2rem,4vh,3rem); text-align:center; }
+h1 { font:400 clamp(2.3rem,7vw,3.4rem)/1.1 "Instrument Serif",Georgia,serif; letter-spacing:-.02em; }
+h1 + p { margin-top:1rem; color:var(--mute); }
+.hero .mono { margin-top:.8rem; color:var(--mute); }
 
-  /* ── Top bar ─────────────────────────────── */
-  .topbar {
-    position: fixed; top: 0; left: 0; right: 0; z-index: 140;
-    display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem 0.85rem;
-    padding: 0.45rem 1rem;
-    background: rgba(126, 196, 239, 0.92);
-    border-bottom: 1px solid var(--border);
-    backdrop-filter: blur(10px);
-  }
-  html[data-time="night"] .topbar { background: rgba(12, 23, 48, 0.92); }
+section { padding-top:clamp(2rem,4vh,2.75rem); scroll-margin-top:1.5rem; }
+h2 { margin-bottom:.35rem; color:var(--mute); }
 
-  .sb-name {
-    font-family: 'Nunito', sans-serif;
-    font-size: 1rem; font-weight: 800; color: var(--text);
-    letter-spacing: -0.02em; text-decoration: none; white-space: nowrap;
-  }
-  .sb-name:hover { color: var(--accent); }
+ul { list-style:none; }
+li { border-top:1px solid var(--line); }
+.work a { display:block; padding:.85rem 0; transition:color .4s var(--ease); }
+.work:hover a { color:var(--mute); }
+.work a:hover, .work a:focus-visible { color:var(--fg); }
+.work em { font-style:normal; color:var(--mute); }
 
-  .nav-track {
-    position: relative;
-    display: flex; flex-wrap: wrap; align-items: center;
-    gap: 0.05rem 0.15rem;
-  }
+.index li, dl > div { display:grid; grid-template-columns:11.5rem minmax(0,1fr) auto;
+  gap:.15rem 1.25rem; align-items:baseline; padding:.8rem 0; }
+dl > div { grid-template-columns:7.5rem minmax(0,1fr); }
+.index strong { font-weight:400; }
+.index strong a { color:var(--fg); }
+.index strong a:hover, .index strong a:focus-visible { color:var(--fg); }
+.index p, dd .mute { color:var(--mute); }
+.index span.mono, .index a.mono { text-align:right; white-space:nowrap; color:var(--mute); }
+.index a.mono:hover { color:var(--fg); }
+dt { color:var(--mute); }
 
-  .nav-indicator {
-    position: absolute; left: 0; top: 0;
-    height: 2px; width: 0;
-    background: var(--accent);
-    transition: transform 0.25s ease, width 0.2s ease;
-    pointer-events: none;
-  }
+.contact { display:flex; gap:clamp(1.25rem,5vw,2.5rem); flex-wrap:wrap;
+  margin:clamp(2.25rem,4.5vh,3rem) auto 0; padding:1.15rem 0 clamp(2.5rem,6vh,4rem);
+  border-top:1px solid var(--line); color:var(--mute); }
+.contact .u:hover, .contact .u:focus-visible { color:var(--fg); }
 
-  .s-link {
-    display: inline-flex; align-items: center;
-    padding: 0.32rem 0.48rem;
-    font-family: 'Nunito', sans-serif;
-    font-size: 0.92rem; font-weight: 700;
-    color: var(--text-2); text-decoration: none;
-    cursor: pointer; border: none; background: none;
-    position: relative; z-index: 1;
-  }
-  .s-icon { display: none; }
-  .s-link:hover { color: var(--text); }
-  .s-link.active { color: var(--text); }
-
-  .sb-socials { display: flex; gap: 0.65rem; align-items: center; }
-  .sb-social {
-    display: flex; align-items: center; justify-content: center;
-    color: var(--text-3); text-decoration: none;
-  }
-  .sb-social:hover { color: var(--text); }
-  .topbar .sky-controls { position: static; margin-left: auto; z-index: auto; }
-
-  .sb-resume {
-    display: inline-flex; align-items: center; gap: 0.35rem;
-    font-size: 0.92rem; font-family: inherit;
-    color: var(--text); text-decoration: underline; text-underline-offset: 3px;
-  }
-  .sb-resume:hover { color: var(--accent); }
-
-  /* ── Main ────────────────────────────────── */
-  .main {
-    margin-left: 0;
-    padding-top: var(--bar-h);
-    min-height: 100vh;
-    position: relative;
-    z-index: 1;
-  }
-  h1, h2, h3, .sec-heading, .hero-name, .sb-name, .proj-name,
-  .cw-term-label, .skills-cat-label, .contact-platform {
-    font-family: 'Nunito', sans-serif;
-    font-weight: 800;
-  }
-
-  .container { width: 100%; max-width: 72rem; margin: 0 auto; padding: 0 3.5rem; position: relative; z-index: 1; }
-
-  /* ── Sections ────────────────────────────── */
-  section { padding: 4.25rem 0; border-bottom: 1px solid var(--border); scroll-margin-top: calc(var(--bar-h) + 0.4rem); }
-  section:last-of-type { border-bottom: none; }
-
-  .sec-label {
-    font-size: 0.95rem; font-weight: 600;
-    color: var(--accent);
-    margin-bottom: 1.1rem;
-  }
-
-  .sec-heading {
-    font-size: clamp(1.7rem, 3vw, 2.15rem);
-    font-weight: 800; letter-spacing: -0.02em; line-height: 1.12;
-    color: var(--text); margin-bottom: 1.5rem;
-  }
-  .sec-sub { font-size: 0.9rem; color: var(--text-2); line-height: 1.8; max-width: 500px; margin-bottom: 2.5rem; }
-
-  /* ── Reveal ──────────────────────────────── */
-  .reveal { opacity: 1; }
-
-  /* ── ABOUT ───────────────────────────────── */
-  #about { padding: 4.5rem 0 3.25rem; display: block; position: relative; }
-  #about .container { text-align: left; position: relative; }
-
-  .about-head {
-    display: flex;
-    align-items: center;
-    gap: 1.2rem;
-    margin-bottom: 1.15rem;
-  }
-  .about-copy { min-width: 0; }
-  .about-frame {
-    flex: none;
-    box-sizing: border-box;
-    width: 120px;
-    height: 120px;
-    padding: 6px;
-    border: 1px solid #c6a15a;
-    border-radius: 50%;
-    background: #121212;
-    box-shadow: 0 8px 18px rgba(20, 40, 70, 0.2);
-  }
-  html[data-time="night"] .about-frame {
-    box-shadow: 0 12px 26px rgba(0, 0, 0, 0.48);
-  }
-  .about-photo {
-    display: block;
-    width: 100%;
-    height: 100%;
-    border-radius: 50%;
-    object-fit: cover;
-    object-position: center 30%;
-    box-shadow: inset 0 0 0 1px #c6a15a;
-  }
-  .hero-kicker {
-    font-size: 0.95rem; color: var(--text-3); margin-bottom: 0.35rem;
-  }
-  .hero-name {
-    font-size: clamp(2.3rem, 4.4vw, 3.05rem);
-    font-weight: 800; letter-spacing: -0.03em; line-height: 1.05;
-    color: var(--text); margin-bottom: 0;
-  }
-  .hero-bio {
-    font-size: 1.05rem; color: var(--text-2); line-height: 1.7; margin: 0 0 1.8rem;
-    display: flex; flex-direction: column; gap: 0.9rem;
-  }
-  .hero-link { color: var(--text); text-decoration: underline; text-underline-offset: 3px; }
-  .hero-socials { display: flex; gap: 0.6rem; flex-wrap: wrap; margin-bottom: 1.15rem; }
-  .social-btn {
-    display: inline-flex; align-items: center; gap: 0.45rem;
-    padding: 0.38rem 0.8rem;
-    background: rgba(255, 254, 248, 0.55); color: var(--text);
-    font-family: 'Nunito', sans-serif;
-    font-size: 0.98rem; font-weight: 700;
-    text-decoration: none;
-    border: 1px solid rgba(20, 32, 51, 0.35); border-radius: 12px;
-    cursor: pointer;
-  }
-  .social-btn:hover { background: rgba(255, 254, 248, 0.9); }
-  .social-btn:active { background: #fff; }
-  .hero-actions { display: flex; gap: 1.15rem; flex-wrap: wrap; margin-bottom: 0; }
-
-  /* Buttons */
-  .btn-primary, .btn-ghost {
-    display: inline-flex; align-items: center;
-    padding: 0; background: none; color: var(--text);
-    font-size: 1.02rem; font-weight: 400; font-family: inherit;
-    border: none; border-radius: 0; cursor: pointer;
-    text-decoration: underline; text-underline-offset: 3px;
-  }
-  .btn-primary svg { display: none; }
-  .btn-primary:hover, .btn-ghost:hover { color: var(--accent); }
-  .btn-primary:active, .btn-ghost:active { color: var(--text); }
-
-  /* ── Chips ───────────────────────────────── */
-  .chip {
-    display: inline-block; font-size: 0.67rem; font-weight: 400;
-    color: var(--text-3); border: 1px solid var(--border);
-    padding: 0.18rem 0.55rem; border-radius: 4px;
-  }
-
-  /* ── PROJECTS ────────────────────────────── */
-  .proj-grid {
-    display: grid; grid-template-columns: repeat(2,1fr);
-    gap: 1px; background: var(--border);
-    border: 1px solid var(--border); border-radius: 5px; overflow: hidden;
-  }
-  #proj-fallback {
-    display: flex;
-    flex-direction: column;
-    gap: 1.35rem;
-    margin: 0.4rem auto 0;
-    max-width: 42rem;
-  }
-  #projects .sec-label,
-  #projects .sec-heading,
-  #proj-fallback .proj-body { text-align: center; }
-  #proj-fallback .proj-gallery { display: flex; justify-content: center; }
-  #proj-fallback .proj-footer { justify-content: center; }
-  #proj-fallback .proj-tools { justify-content: center; }
-
-  .proj-card { overflow: hidden; background: transparent; }
-  #proj-fallback .proj-card {
-    background: rgba(255, 254, 248, 0.94);
-    border: 2px solid #142033;
-    border-radius: 20px;
-    box-shadow: 4px 4px 0 #142033;
-    padding: 1.15rem 1.3rem 1.2rem;
-    color: #142033;
-    transition: background 0.18s ease, box-shadow 0.18s ease, transform 0.18s ease;
-  }
-  #proj-fallback .proj-card:hover {
-    background: #fffef8;
-    box-shadow: 6px 6px 0 #142033;
-    transform: translate(-1px, -2px);
-  }
-  html[data-time="night"] #proj-fallback .proj-card {
-    box-shadow: 4px 4px 0 rgba(244, 241, 228, 0.45);
-  }
-  html[data-time="night"] #proj-fallback .proj-card:hover {
-    box-shadow: 6px 6px 0 rgba(244, 241, 228, 0.55);
-  }
-  #proj-fallback .proj-card:focus-visible {
-    outline: 2px solid var(--accent);
-    outline-offset: 3px;
-  }
-  #proj-fallback .proj-num,
-  #proj-fallback .proj-tools .chip,
-  #proj-fallback .proj-status { color: #2c4a66; }
-  #proj-fallback .proj-name { color: #142033; }
-  #proj-fallback .proj-desc { color: #1c3348; }
-  #proj-fallback .proj-tools .chip:not(:last-child)::after { color: rgba(20, 50, 80, 0.4); }
-  #proj-fallback .proj-status { border-color: rgba(20, 32, 51, 0.28); }
-  #proj-fallback .proj-card > .proj-body:first-child { padding-top: 0.15rem; }
-
-  .proj-gallery {
-    background: transparent;
-  }
-  .proj-gallery img { width: 100%; height: auto; display: block; }
-  .proj-gallery img.pg-contain {
-    width: auto; max-width: 16rem; max-height: 11rem;
-    object-fit: contain; background: transparent; padding: 0;
-  }
-  .proj-gallery img.pg-diagram {
-    width: 100%; height: auto; object-fit: contain;
-    background: transparent; padding: 0;
-  }
-  .proj-gallery-overlay {
-    position: absolute; inset: 0;
-    display: flex; align-items: flex-end; justify-content: space-between;
-    padding: 0.75rem; opacity: 0; transition: opacity 0.2s ease;
-  }
-  .proj-gallery:hover .proj-gallery-overlay { opacity: 1; background: rgba(0,0,0,0.4); }
-  .gallery-btn {
-    display: inline-flex; align-items: center; gap: 0.4rem;
-    font-size: 0.69rem; font-weight: 500; color: #fff;
-    background: rgba(0,0,0,0.65); padding: 0.3rem 0.65rem;
-    border-radius: 3px; border: 1px solid rgba(255,255,255,0.12); cursor: pointer;
-    transition: background 0.15s ease;
-  }
-  .gallery-btn:hover { background: rgba(0,0,0,0.85); }
-  .gallery-count { font-size: 0.67rem; color: rgba(255,255,255,0.5); }
-
-  .proj-body { padding: 0.9rem 0 0; }
-  .proj-num  { font-size: 0.78rem; color: var(--text-3); margin-bottom: 0.15rem; }
-  .proj-name { font-size: 1.25rem; font-weight: 800; color: var(--text); margin-bottom: 0.35rem; line-height: 1.2; }
-  .proj-desc { font-size: 0.98rem; color: var(--text-2); line-height: 1.6; margin-bottom: 0.55rem; }
-  .proj-footer { padding-top: 0.15rem; display: flex; align-items: baseline; justify-content: space-between; gap: 0.75rem; }
-  .proj-tools { display: flex; flex-wrap: wrap; gap: 0.15rem 0.35rem; flex: 1; }
-  .proj-docs {
-    display: inline-flex; align-items: center; gap: 0.3rem;
-    font-size: 0.86rem; color: var(--text-3);
-    text-decoration: underline; text-underline-offset: 3px;
-    white-space: nowrap; flex-shrink: 0;
-  }
-  .proj-docs:hover { color: var(--text); }
-
-  .proj-tools .chip {
-    color: var(--text-3); border: none; background: none; padding: 0; font-size: 0.86rem;
-  }
-  .proj-tools .chip:not(:last-child)::after { content: "  ·"; color: var(--border-2); }
-
-  a.proj-card { text-decoration: none; color: inherit; display: flex; flex-direction: column; cursor: pointer; }
-  .proj-card-hint { display: none; }
-  .proj-gallery::after { content: none; }
-  .proj-placeholder { width: 100%; height: 100%; background: var(--surface-2); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.75rem; }
-  .proj-placeholder-badge { font-size: 0.6rem; color: var(--text-3); letter-spacing: 0.12em; text-transform: uppercase; border: 1px solid var(--border); padding: 0.2rem 0.6rem; border-radius: 3px; }
-  .proj-status { font-size: 0.62rem; color: var(--text-3); white-space: nowrap; border: 1px solid var(--border); padding: 0.18rem 0.55rem; border-radius: 4px; flex-shrink: 0; }
-  .proj-collab { font-size: 0.62rem; color: var(--text-3); margin-bottom: 0.6rem; }
-
-  /* ── EXPERIENCE ──────────────────────────── */
-  .timeline { display: flex; flex-direction: column; }
-  .tl-card { padding: 1.35rem 0; background: transparent; border-bottom: 1px solid var(--border); display: flex; gap: 1.1rem; align-items: flex-start; }
-  .tl-card:last-child { border-bottom: none; }
-  .tl-logo-wrap {
-    width: 48px; height: 48px; flex-shrink: 0; margin-top: 0.15rem;
-    display: flex; align-items: center; justify-content: center;
-    overflow: hidden;
-  }
-  .tl-logo { max-width: 88%; max-height: 88%; object-fit: contain; display: block; }
-  .tl-body { flex: 1; min-width: 0; }
-  .tl-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; flex-wrap: wrap; margin-bottom: 0.25rem; }
-  .tl-org  { font-size: 0.95rem; font-weight: 600; color: var(--text); margin-bottom: 0.15rem; }
-  .tl-role { font-size: 0.93rem; font-weight: 600; color: var(--text); margin-bottom: 0.5rem; }
-  .tl-date { font-size: 0.71rem; color: var(--text-3); white-space: nowrap; flex-shrink: 0; }
-  .tl-tags { display: flex; flex-wrap: wrap; gap: 0.15rem 0.35rem; }
-  .tl-tags .chip { color: var(--text-3); border: none; background: none; padding: 0; font-size: 0.84rem; }
-  .tl-tags .chip:not(:last-child)::after { content: "  ·"; }
-  .tl-bullets { list-style: none; margin-top: 0.7rem; display: flex; flex-direction: column; gap: 0.4rem; }
-  .tl-bullets li { font-size: 0.95rem; color: var(--text-2); line-height: 1.55; padding-left: 0.9rem; position: relative; }
-  .tl-bullets li::before {
-    content: ''; position: absolute; left: 0; top: 0.65em;
-    width: 4px; height: 1px; background: var(--text-3);
-  }
-  .tl-org--spaced { margin-bottom: 0.85rem; }
-  .tl-roles-list { display: flex; flex-direction: column; }
-  .tl-role-section + .tl-role-section { border-top: 1px solid var(--border); margin-top: 0.85rem; padding-top: 0.85rem; }
-  .tl-header--compact { margin-bottom: 0.35rem; }
-  .tl-role--sm { font-size: 0.88rem; }
-
-  /* ── COURSEWORK ──────────────────────────── */
-  .cw-flow {
-    display: flex; flex-direction: column; align-items: stretch; gap: 0.15rem;
-    position: relative; padding-left: 1.15rem;
-  }
-  .cw-flow::before {
-    content: ''; position: absolute; left: 3px; top: 0.45rem; bottom: 0.45rem;
-    width: 1px; background: var(--border-2);
-  }
-  .cw-term { min-width: 0; }
-  .cw-term-label {
-    font-size: 1.02rem; font-weight: 600; color: var(--text);
-    display: flex; align-items: center; gap: 0.5rem;
-    margin: 1.15rem 0 0.35rem;
-  }
-  .cw-term-label::before {
-    content: ''; width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0;
-    background: var(--text); box-shadow: none;
-    margin-left: -1.15rem;
-  }
-  .cw-term--next .cw-term-label { color: var(--text); }
-  .cw-term--next .cw-term-label::before { background: var(--accent-b); }
-  .cw-nodes {
-    display: grid; grid-template-columns: 1fr 1fr; gap: 0.4rem;
-  }
-  .cw-node {
-    background: transparent; border: none; border-bottom: 1px solid var(--border);
-    border-radius: 0; padding: 0.45rem 0;
-  }
-  .cw-term--next .cw-node { border-color: var(--border); background: transparent; }
-  .cw-row-top { display: flex; align-items: center; gap: 0.4rem 0.65rem; flex-wrap: wrap; }
-  .cw-code { font-size: 0.66rem; font-weight: 500; color: var(--accent); flex-shrink: 0; width: 62px; }
-  .cw-name { font-size: 0.82rem; color: var(--text); flex: 1; min-width: 8rem; line-height: 1.35; }
-  .cw-cred { font-size: 0.64rem; color: var(--text-3); flex-shrink: 0; }
-  .cw-badge {
-    font-size: 0.82rem; font-style: italic; font-weight: 400;
-    color: var(--text-3); border: none; padding: 0; margin-left: auto; flex-shrink: 0;
-  }
-  .cw-flow-link { display: none; }
-  .cw-flow-line { flex: 0 0 0.55rem; width: 1px; background: var(--border-2); }
-  .cw-flow-link svg { flex-shrink: 0; transform: rotate(90deg); }
-  @media (max-width: 620px) {
-    .cw-nodes { grid-template-columns: 1fr; }
-  }
-
-  /* ── SKILLS ──────────────────────────────── */
-  .skills-grid { display: flex; flex-direction: column; gap: 2rem; }
-  .skills-cat-label {
-    font-size: 1.02rem; font-weight: 600; color: var(--text); margin-bottom: 0.35rem;
-  }
-  .skills-chips { display: flex; flex-wrap: wrap; gap: 0.15rem 0.35rem; }
-  .skills-chips .chip {
-    color: var(--text-2); border: none; background: none; padding: 0; font-size: 0.98rem;
-  }
-  .skills-chips .chip:not(:last-child)::after { content: "  ·"; color: var(--border-2); }
-
-  /* ── CONTACT ─────────────────────────────── */
-  .contact-links { display: flex; flex-direction: column; }
-  .contact-card {
-    display: flex; align-items: center; gap: 1rem;
-    background: transparent; padding: 0.85rem 0;
-    border-bottom: 1px solid var(--border);
-    text-decoration: none; color: var(--text);
-  }
-  .contact-card:hover { color: var(--accent); }
-  .contact-icon { display: none; }
-  .contact-platform { font-size: 0.95rem; font-weight: 600; color: var(--text); margin-bottom: 0.05rem; }
-  .contact-value { font-size: 0.88rem; font-weight: 500; color: var(--text); }
-  .contact-arrow { display: none; }
-
-  /* ── FOOTER ──────────────────────────────── */
-  .site-footer { padding: 1.5rem 3rem; text-align: center; font-size: 0.7rem; color: var(--text-3); border-top: 1px solid var(--border); }
-
-  /* ── LIGHTBOX ────────────────────────────── */
-  #lightbox {
-    position: fixed; inset: 0; z-index: 500;
-    background: rgba(0,0,0,0.95);
-    display: flex; flex-direction: column; align-items: center; justify-content: center;
-    opacity: 0; pointer-events: none; transition: opacity 0.2s ease;
-  }
-  #lightbox.open { opacity: 1; pointer-events: all; }
-  .lb-header {
-    position: absolute; top: 0; left: 0; right: 0;
-    display: flex; align-items: center; justify-content: space-between;
-    padding: 1rem 1.5rem; border-bottom: 1px solid var(--border); background: var(--bg);
-  }
-  .lb-title { font-size: 0.88rem; font-weight: 500; }
-  .lb-meta  { font-size: 0.71rem; color: var(--text-3); }
-  .lb-close { width: 32px; height: 32px; border-radius: 4px; background: none; border: 1px solid var(--border); color: var(--text-2); cursor: pointer; display: flex; align-items: center; justify-content: center; transition: background 0.15s ease; }
-  .lb-close:hover { background: var(--surface-2); }
-  .lb-img-wrap { max-width: min(90vw,960px); width: 100%; }
-  .lb-img-wrap img { width: 100%; max-height: 70vh; object-fit: contain; border: 1px solid var(--border); transition: opacity 0.18s ease; }
-  .lb-nav { position: absolute; top: 50%; transform: translateY(-50%); width: 100%; padding: 0 0.75rem; display: flex; align-items: center; justify-content: space-between; pointer-events: none; }
-  .lb-nav-btn { width: 38px; height: 38px; border-radius: 4px; background: var(--surface); border: 1px solid var(--border); color: var(--text-2); cursor: pointer; pointer-events: all; display: flex; align-items: center; justify-content: center; transition: background 0.15s ease; }
-  .lb-nav-btn:hover { background: var(--surface-2); color: var(--text); }
-  .lb-dots { display: flex; gap: 0.4rem; margin-top: 1rem; }
-  .lb-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--border-2); border: none; cursor: pointer; padding: 0; transition: background 0.15s ease; }
-  .lb-dot.active { background: var(--text-2); }
-
-  /* ── Keyframes ───────────────────────────── */
-  #scroll-progress {
-    position: fixed; top: 0; left: 0; right: 0;
-    height: 2px; z-index: 200; pointer-events: none;
-    background: transparent;
-  }
-  #scroll-fill {
-    height: 100%; width: 0%;
-    background: var(--accent);
-    transition: width 0.08s linear;
-  }
-  @keyframes fadeIn  { from { opacity: 0; } to { opacity: 1; } }
-
-  @media (max-width: 800px) {
-    :root { --bar-h: 7.4rem; }
-    .container { padding: 0 1.35rem; }
-    .site-footer { padding: 1.5rem 1.35rem; }
-    .about-frame { width: 104px; height: 104px; padding: 5px; }
-    .about-head { gap: 0.95rem; }
-    .topbar .weather { grid-template-columns: repeat(3, 3.15rem); }
-    .topbar .weather-thumb { width: 3.15rem; }
-    html[data-weather="cloudy"] .topbar .weather-thumb { transform: translateX(3.15rem); }
-    html[data-weather="rain"] .topbar .weather-thumb { transform: translateX(6.3rem); }
-  }
-  </style>
+.js .r { opacity:0; transform:translateY(12px); transition:opacity .9s var(--ease), transform .9s var(--ease); }
+.js .r.in { opacity:1; transform:none; }
+@media (max-width:620px) {
+  .index li, dl > div { grid-template-columns:minmax(0,1fr); gap:.1rem; }
+  .index span.mono, .index a.mono { text-align:left; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .js .r { opacity:1; transform:none; transition:none; }
+  .u, .work a { transition:none; }
+}
+</style>
 </head>
 <body>
-<div id="scroll-progress"><div id="scroll-fill"></div></div>
 
-<header class="topbar">
-  <a class="sb-name" href="#about" onclick="scrollToSection('about'); return false;">Rohtak Patwardhan</a>
-  <nav class="nav-track" id="nav-track" aria-label="Sections">
-    <div class="nav-indicator" id="nav-indicator"></div>
-    <button class="s-link active" data-section="about" onclick="scrollToSection('about')">About</button>
-    <button class="s-link" data-section="projects" onclick="scrollToSection('projects')">Projects</button>
-    <button class="s-link" data-section="experience" onclick="scrollToSection('experience')">Experience</button>
-    <button class="s-link" data-section="education" onclick="scrollToSection('education')">Coursework</button>
-    <button class="s-link" data-section="skills" onclick="scrollToSection('skills')">Skills</button>
-    <button class="s-link" data-section="contact" onclick="scrollToSection('contact')">Contact</button>
-  </nav>
-  <div class="sb-socials">
-    <a href="https://github.com/rohtakpat314" target="_blank" rel="noopener" class="sb-social" title="GitHub">
-      <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.5-1.4-1.3-1.8-1.3-1.8-1-.7.1-.7.1-.7 1.1.1 1.7 1.1 1.7 1.1 1 1.7 2.6 1.2 3.2.9.1-.7.4-1.2.7-1.5-2.6-.3-5.4-1.3-5.4-5.8 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.7 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.5-2.8 5.5-5.4 5.8.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3"/></svg>
-    </a>
-    <a href="https://www.linkedin.com/in/rohtak-patwardhan" target="_blank" rel="noopener" class="sb-social" title="LinkedIn">
-      <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M20.5 2h-17A1.5 1.5 0 0 0 2 3.5v17A1.5 1.5 0 0 0 3.5 22h17a1.5 1.5 0 0 0 1.5-1.5v-17A1.5 1.5 0 0 0 20.5 2zM8 19H5v-9h3zM6.5 8.25A1.75 1.75 0 1 1 8.3 6.5a1.78 1.78 0 0 1-1.8 1.75zM19 19h-3v-4.74c0-1.42-.6-1.93-1.38-1.93A1.74 1.74 0 0 0 13 14.19a.66.66 0 0 0 0 .14V19h-3v-9h2.9v1.3a3.11 3.11 0 0 1 2.7-1.4c1.55 0 3.36.86 3.36 3.66z"/></svg>
-    </a>
-    <a href="mailto:rohtak.pat314@gmail.com" class="sb-social" title="Email">
-      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
-    </a>
-  </div>
+<header class="hero">
+  <h1>Rohtak Patwardhan</h1>
+  <p>Computer architecture, FPGA, embedded hardware</p>
+  <p class="mono">EE &amp; CS &middot; UW&ndash;Madison &rsquo;28</p>
 </header>
 
-<!-- ═══ MAIN ═══ -->
-<main class="main" id="main">
-
-  <!-- ABOUT -->
-  <section id="about" data-section="about">
-    <div class="container">
-      <div class="about-head">
-        <div class="about-frame">
-          <img class="about-photo" src="brand_assets/portrait.png" alt="Portrait of Rohtak Patwardhan" />
-        </div>
-        <div class="about-copy">
-          <p class="hero-kicker">EE &amp; CS @ UW–Madison · 2028</p>
-          <h1 class="hero-name">Rohtak Patwardhan</h1>
-        </div>
-      </div>
-      <div class="hero-bio">
-        <p>I'm an EE student at UW-Madison.</p>
-        <p>I like things that work... Most of my time is spent understanding how things work, fine-tuning values, and evaluating tradeoffs in overall systems based on resource availability.</p>
-      </div>
-      <div class="hero-socials">
-        <a class="social-btn" href="https://github.com/rohtakpat314" target="_blank" rel="noopener">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.5-1.4-1.3-1.8-1.3-1.8-1-.7.1-.7.1-.7 1.1.1 1.7 1.1 1.7 1.1 1 1.7 2.6 1.2 3.2.9.1-.7.4-1.2.7-1.5-2.6-.3-5.4-1.3-5.4-5.8 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.7 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.5-2.8 5.5-5.4 5.8.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3"/></svg>
-          GitHub
-        </a>
-        <a class="social-btn" href="https://www.linkedin.com/in/rohtak-patwardhan" target="_blank" rel="noopener">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.5 2h-17A1.5 1.5 0 0 0 2 3.5v17A1.5 1.5 0 0 0 3.5 22h17a1.5 1.5 0 0 0 1.5-1.5v-17A1.5 1.5 0 0 0 20.5 2zM8 19H5v-9h3zM6.5 8.25A1.75 1.75 0 1 1 8.3 6.5a1.78 1.78 0 0 1-1.8 1.75zM19 19h-3v-4.74c0-1.42-.6-1.93-1.38-1.93A1.74 1.74 0 0 0 13 14.19a.66.66 0 0 0 0 .14V19h-3v-9h2.9v1.3a3.11 3.11 0 0 1 2.7-1.4c1.55 0 3.36.86 3.36 3.66z"/></svg>
-          LinkedIn
-        </a>
-        <button class="social-btn" type="button" onclick="scrollToSection('contact')">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
-          Contact
-        </button>
-      </div>
-    </div>
+<main>
+  <section class="r" id="projects">
+    <h2 class="mono">Projects</h2>
+    <ul class="work">
+      <li><a href="projects/riscv-cpu.html">RISC-V single-cycle CPU</a></li>
+      <li><a href="projects/axi-matrix.html">Gemm</a></li>
+      <li><a href="projects/instrument-bridge.html">Multi-protocol instrument bridge</a></li>
+      <li><a href="projects/cim-accelerator.html">Synapse</a></li>
+      <li><a href="projects/datasheet-to-driver.html">Datasheet to driver</a></li>
+    </ul>
   </section>
 
-  <!-- PROJECTS -->
-  <section id="projects" data-section="projects">
-    <div class="container">
-      <p class="sec-label reveal">Projects</p>
-      <h2 class="sec-heading reveal">Engineering Projects</h2>
-      <div id="proj-fallback">
-
-        <!-- 01 RV32I CPU -->
-        <a href="projects/riscv-cpu.html" class="proj-card reveal">
-          <div class="proj-gallery">
-            <img class="pg-contain pg-logo" src="brand_assets/RISC-V-logo-square.svg.avif" alt="RISC-V logo" loading="lazy"/>
-            <div class="proj-card-hint">View project <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
-          </div>
-          <div class="proj-body">
-            <p class="proj-num">01</p>
-            <p class="proj-name">RISC-V Single-Cycle CPU</p>
-            <p class="proj-desc">Single-cycle RV32IM processor implementing 47 RV32I and 8 M-extension instructions. Timing optimization raised Fmax from 28 MHz to 49.18 MHz on Cyclone V while cutting resource use ~15×. 100% pass rate across self-checking and directed testbenches.</p>
-            <div class="proj-footer">
-              <div class="proj-tools"><span class="chip">SystemVerilog</span><span class="chip">Testbench Development</span><span class="chip">GTKWave</span><span class="chip">Icarus Verilog</span><span class="chip">Cyclone V</span><span class="chip">Static Timing Analysis</span><span class="chip">RISC-V</span></div>
-            </div>
-          </div>
-        </a>
-
-        <!-- 02 AXI4-Lite Matrix Accelerator -->
-        <a href="projects/axi-matrix.html" class="proj-card reveal">
-          <div class="proj-gallery">
-            <img class="pg-diagram" src="brand_assets/axi4_usethisone.png" alt="RV32IM CPU + 4x4 matrix accelerator architecture" loading="lazy"/>
-            <div class="proj-card-hint">View project <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
-          </div>
-          <div class="proj-body">
-            <p class="proj-num">02</p>
-            <p class="proj-name">Gemm</p>
-            <p class="proj-desc">Memory-mapped matrix accelerator computing A x B = C for 4x4 systolic matrices on AXI4-Lite interface. 175x kernel speedup design, ~11x end-to-end. Modular and integrated with RV32IM processor for compute efficiency.</p>
-            <div class="proj-footer">
-              <div class="proj-tools"><span class="chip">SystemVerilog</span><span class="chip">Quartus Prime</span><span class="chip">AXI4-Lite</span><span class="chip">Python</span><span class="chip">Testbench Development</span><span class="chip">Cyclone V</span></div>
-            </div>
-          </div>
-        </a>
-
-        <!-- 03 Multi-Protocol Instrument Bridge -->
-        <a href="projects/instrument-bridge.html" class="proj-card reveal">
-          <div class="proj-gallery">
-            <img class="pg-contain" src="brand_assets/rp2040-removebg-preview.png" alt="RP2040-Zero board" loading="lazy"/>
-            <div class="proj-card-hint">View project <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
-          </div>
-          <div class="proj-body">
-            <p class="proj-num">03</p>
-            <p class="proj-name">Multi-Protocol Instrument Bridge</p>
-            <p class="proj-desc">USB CDC bridge for RP2040 using I2C, SPI, UART, and 1-Wire. Turns hardware validation from write-flash-debug loops into terminal commands.</p>
-            <div class="proj-footer">
-              <div class="proj-tools"><span class="chip">C</span><span class="chip">RP2040</span><span class="chip">CMake</span><span class="chip">Pico SDK</span><span class="chip">USB CDC</span></div>
-            </div>
-          </div>
-        </a>
-
-        <!-- 04 Compute-in-memory -->
-        <a href="projects/cim-accelerator.html" class="proj-card reveal">
-          <div class="proj-body">
-            <p class="proj-num">04</p>
-            <p class="proj-name">Synapse</p>
-            <p class="proj-desc">In progress. An FPGA compute-in-memory project: the weights stay next to the multiply-accumulate instead of being fetched from external memory.</p>
-            <div class="proj-footer">
-              <div class="proj-tools"><span class="chip">SystemVerilog</span><span class="chip">Cyclone V</span><span class="chip">Block RAM</span><span class="chip">STM32</span><span class="chip">AXI4-Lite</span></div>
-              <span class="proj-status">In progress</span>
-            </div>
-          </div>
-        </a>
-      </div>
-    </div>
+  <section class="r" id="experience">
+    <h2 class="mono">Experience</h2>
+    <ul class="index">
+      <li><strong><a class="u" href="https://www.xes-inc.com/" target="_blank" rel="noopener">Extreme Engineering Solutions</a></strong><p>Associate Embedded Hardware Engineer, co-op</p><span class="mono">Incoming</span></li>
+      <li><strong><a class="u" href="https://www.insightwisconsin.org/" target="_blank" rel="noopener">Insight Wisconsin</a></strong><p>FES Hardware Co-Lead. Leading a 10+ member team on board design for a lower-limb stimulation device.</p><span class="mono">2025 &mdash; Present</span></li>
+      <li><strong><a class="u" href="https://ye.ece.wisc.edu/" target="_blank" rel="noopener">Network Security &amp; Communications Lab</a></strong><p>Undergraduate research: TI mmWave radar and signal processing.</p><span class="mono">2025 &mdash; Present</span></li>
+      <li><strong><a class="u" href="https://badgersolarracing.org/" target="_blank" rel="noopener">Badger Solar Racing</a></strong><p>Low voltage team: PCB design, CAN cabling, board bring-up.</p><span class="mono">2025 &mdash; Present</span></li>
+      <li><strong><a class="u" href="https://www.linkedin.com/company/wisconsin-tech-consulting" target="_blank" rel="noopener">Wisconsin Tech Consulting</a></strong><p>VP of Recruiting since December 2026.</p><span class="mono">2026 &mdash; Present</span></li>
+      <li><strong><a class="u" href="https://www.tiktok.com/@chinchilla.fpga" target="_blank" rel="noopener">chinchilla.fpga</a></strong><p>Creator. FPGA content on TikTok.</p><a class="mono u" href="https://www.tiktok.com/@chinchilla.fpga" target="_blank" rel="noopener">Watch</a></li>
+    </ul>
   </section>
 
-  <!-- EXPERIENCE -->
-  <section id="experience" data-section="experience">
-    <div class="container">
-      <p class="sec-label reveal">Experience</p>
-      <h2 class="sec-heading reveal">Work &amp; Research</h2>
-
-      <div class="timeline reveal">
-        <div class="tl-card">
-          <span class="tl-logo-wrap"><img class="tl-logo" src="brand_assets/badgersolarracing_logo.jpeg" alt="Badger Solar Racing logo" loading="lazy"/></span>
-          <div class="tl-body">
-          <div class="tl-header">
-            <div><div class="tl-org">Badger Solar Racing</div><div class="tl-role">Low Voltage Team</div></div>
-            <span class="tl-date">Sep 2025 – Present</span>
-          </div>
-          <div class="tl-tags"><span class="chip">Altium</span><span class="chip">STM32</span><span class="chip">Soldering</span><span class="chip">PCB Design</span><span class="chip">DMM</span></div>
-          <ul class="tl-bullets">
-            <li>Diagrammed CAN cabling around the entire solar car by referencing SolidWorks model</li>
-            <li>Designed changes to the voltage protection stage of the PDC_revB in Altium, changing specific resistors and MOSFETs to match Altium values and maintain voltage constraints</li>
-            <li>Applied circuit analysis and DMM techniques for the PCBs to check voltage and current values at different pads</li>
-            <li>Soldered op-amp post debugging onto the PDC and soldered the STM32</li>
-          </ul>
-          </div>
-        </div>
-
-        <div class="tl-card">
-          <span class="tl-logo-wrap"><img class="tl-logo" src="brand_assets/ce245e_badb215d09ba4788b9e45018d1bb3aad~mv2.avif" alt="Insight Wisconsin logo" loading="lazy"/></span>
-          <div class="tl-body">
-          <div class="tl-org tl-org--spaced">Insight Wisconsin</div>
-          <div class="tl-roles-list">
-            <div class="tl-role-section">
-              <div class="tl-header tl-header--compact">
-                <div class="tl-role">FES Hardware Co-Lead</div>
-                <span class="tl-date">Fall 2026</span>
-              </div>
-              <div class="tl-tags"><span class="chip">Leadership</span></div>
-              <ul class="tl-bullets">
-                <li>Leading FESv3 board design, integrating an under-voltage lockout (UVLO) circuit using a comparator and P-channel MOSFET to disable gate drive when input voltage exceeds the Vx threshold (under test)</li>
-                <li>Designing LC pi-filters for high-frequency ripple filtering on the +5V and −5V power rails</li>
-                <li>Leading a 10+ member hardware team developing electronics for a lower-limb functional FES device</li>
-                <li>Teaching foundational circuit analysis, KiCad PCB design, LTspice, manufacturing processes, and PCBA terminology, alongside using a DMM, power supplies, oscilloscopes, and other laboratory equipment for testing</li>
-              </ul>
-            </div>
-            <div class="tl-role-section">
-              <div class="tl-header tl-header--compact">
-                <div class="tl-role tl-role--sm">FES Hardware Member · Overcurrent Protection Device Lead</div>
-                <span class="tl-date">Sep 2025</span>
-              </div>
-              <div class="tl-tags"><span class="chip">LTspice</span><span class="chip">KiCad</span><span class="chip">Medical Device Applications</span></div>
-              <ul class="tl-bullets">
-                <li>Designed an overcurrent protection circuit in KiCad with a 50mA limit and max 25ms response time for patients with lower limb muscle conditions</li>
-                <li>Simulated upper and lower window comparator thresholds in LTspice and used a pulsing voltage for testing with tuned parameters based off FES devices on the market</li>
-                <li>Presented the design at F25 and SP26 design reviews to the team and incorporated feedback from the team, board, and professors</li>
-                <li>Worked with teammates to design a BOM database for electronic parts for the semester</li>
-              </ul>
-            </div>
-          </div>
-          </div>
-        </div>
-
-        <div class="tl-card">
-          <span class="tl-logo-wrap"><img class="tl-logo" src="brand_assets/crest-only-logo-print-color.png" alt="UW–Madison logo" loading="lazy"/></span>
-          <div class="tl-body">
-          <div class="tl-header">
-            <div><div class="tl-org">Advanced Network Security &amp; Communications Lab</div><div class="tl-role">Undergraduate Research Assistant, TI mmWave</div></div>
-            <span class="tl-date">Feb 2025 – Present</span>
-          </div>
-          <div class="tl-tags"><span class="chip">MATLAB</span><span class="chip">mmWave Radar</span><span class="chip">Signal Processing</span></div>
-          <ul class="tl-bullets">
-            <li>Configured the TI IWR1843 module in mmWave Studio and MATLAB Runtime 8.5.1, setting up ADC, SPI, and verifying compatibility to begin data collection</li>
-            <li>Modernized legacy MATLAB post-processing scripts for real-time sound reconstruction by changing serial port references in the script to allow for better port recognition</li>
-            <li>Applied signal processing techniques including DFT/FFT, chirps, and spectrogram analysis</li>
-          </ul>
-          </div>
-        </div>
-
-        <div class="tl-card">
-          <span class="tl-logo-wrap"><img class="tl-logo" src="brand_assets/wisconsin_tech_consulting_logo.jpg" alt="Wisconsin Tech Consulting logo" loading="lazy"/></span>
-          <div class="tl-body">
-          <div class="tl-header">
-            <div><div class="tl-org">Wisconsin Tech Consulting</div><div class="tl-role">Analyst</div></div>
-          </div>
-          <ul class="tl-bullets">
-            <li>Cloud Closet Startup</li>
-          </ul>
-          </div>
-        </div>
-      </div>
-    </div>
+  <section class="r" id="skills">
+    <h2 class="mono">Skills</h2>
+    <dl>
+      <div><dt class="mono">Languages</dt><dd>SystemVerilog &middot; Verilog &middot; C &middot; C++ &middot; Python &middot; Tcl &middot; MATLAB &middot; RISC-V and IA-32 assembly</dd></div>
+      <div><dt class="mono">FPGA</dt><dd>Quartus Prime &middot; Vivado &middot; ModelSim &middot; Icarus &middot; GTKWave &middot; SVA &middot; Static timing analysis</dd></div>
+      <div><dt class="mono">Hardware</dt><dd>Altium &middot; KiCad &middot; LTspice &middot; STM32 &middot; RP2040 &middot; Oscilloscope &middot; Soldering</dd></div>
+    </dl>
   </section>
 
-
-  <!-- EDUCATION -->
-  <section id="education" data-section="education">
-    <div class="container">
-      <p class="sec-label reveal">Coursework</p>
-      <div class="cw-flow reveal">
-        <div class="cw-term" aria-label="Fall 2025">
-          <div class="cw-term-label">Fall 2025</div>
-          <div class="cw-nodes">
-            <div class="cw-node">
-              <div class="cw-row-top">
-                <span class="cw-code">ECE 252</span>
-                <span class="cw-name">Intro to Computer Engineering</span>
-                <span class="cw-cred">3 cr</span>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div class="cw-flow-link" aria-hidden="true">
-          <span class="cw-flow-line"></span>
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-          <span class="cw-flow-line"></span>
-        </div>
-        <div class="cw-term" aria-label="Spring 2026">
-          <div class="cw-term-label">Spring 2026</div>
-          <div class="cw-nodes">
-            <div class="cw-node">
-              <div class="cw-row-top">
-                <span class="cw-code">ECE 230</span>
-                <span class="cw-name">Circuit Analysis</span>
-                <span class="cw-cred">4 cr</span>
-              </div>
-            </div>
-            <div class="cw-node">
-              <div class="cw-row-top">
-                <span class="cw-code">ECE 203</span>
-                <span class="cw-name">Signals, Information, &amp; Computation</span>
-                <span class="cw-cred">3 cr</span>
-              </div>
-            </div>
-            <div class="cw-node">
-              <div class="cw-row-top">
-                <span class="cw-code">ECE 210</span>
-                <span class="cw-name">Intro to Electrical Engineering</span>
-                <span class="cw-cred">2 cr</span>
-              </div>
-            </div>
-            <div class="cw-node">
-              <div class="cw-row-top">
-                <span class="cw-code">ECE 352</span>
-                <span class="cw-name">Digital Systems</span>
-                <span class="cw-cred">3 cr</span>
-              </div>
-            </div>
-            <div class="cw-node">
-              <div class="cw-row-top">
-                <span class="cw-code">ECE 354</span>
-                <span class="cw-name">Machine Organization and Programming</span>
-                <span class="cw-cred">3 cr</span>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div class="cw-flow-link" aria-hidden="true">
-          <span class="cw-flow-line"></span>
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-          <span class="cw-flow-line"></span>
-        </div>
-        <div class="cw-term" aria-label="Fall 2026">
-          <div class="cw-term-label">Fall 2026</div>
-          <div class="cw-nodes">
-            <div class="cw-node">
-              <div class="cw-row-top">
-                <span class="cw-code">ECE 552</span>
-                <span class="cw-name">Computer Architecture</span>
-                <span class="cw-cred">3 cr</span>
-              </div>
-            </div>
-            <div class="cw-node">
-              <div class="cw-row-top">
-                <span class="cw-code">ECE 222</span>
-                <span class="cw-name">Electrodynamics</span>
-                <span class="cw-cred">4 cr</span>
-              </div>
-            </div>
-            <div class="cw-node">
-              <div class="cw-row-top">
-                <span class="cw-code">ECE 340</span>
-                <span class="cw-name">Electronic Circuits I</span>
-                <span class="cw-cred">3 cr</span>
-              </div>
-            </div>
-            <div class="cw-node">
-              <div class="cw-row-top">
-                <span class="cw-code">ECE 270</span>
-                <span class="cw-name">Circuits Laboratory I</span>
-                <span class="cw-cred">1 cr</span>
-              </div>
-            </div>
-            <div class="cw-node">
-              <div class="cw-row-top">
-                <span class="cw-code">ECE 271</span>
-                <span class="cw-name">Circuits Laboratory II</span>
-                <span class="cw-cred">1 cr</span>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div class="cw-flow-link" aria-hidden="true">
-          <span class="cw-flow-line"></span>
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-          <span class="cw-flow-line"></span>
-        </div>
-        <div class="cw-term cw-term--next" aria-label="Spring 2027">
-          <div class="cw-term-label">Spring 2027</div>
-          <div class="cw-nodes">
-            <div class="cw-node">
-              <div class="cw-row-top">
-                <span class="cw-code">ECE 556</span>
-                <span class="cw-name">Design Automation of Digital Systems</span>
-                <span class="cw-cred">3 cr</span>
-                <span class="cw-badge">Planned</span>
-              </div>
-            </div>
-            <div class="cw-node">
-              <div class="cw-row-top">
-                <span class="cw-code">ECE 551</span>
-                <span class="cw-name">Digital Systems Design &amp; Synthesis</span>
-                <span class="cw-cred">3 cr</span>
-                <span class="cw-badge">Planned</span>
-              </div>
-            </div>
-            <div class="cw-node">
-              <div class="cw-row-top">
-                <span class="cw-code">CS 400</span>
-                <span class="cw-name">Programming III</span>
-                <span class="cw-cred">3 cr</span>
-                <span class="cw-badge">Planned</span>
-              </div>
-            </div>
-            <div class="cw-node">
-              <div class="cw-row-top">
-                <span class="cw-code">ECE 342</span>
-                <span class="cw-name">Electronic Circuits II</span>
-                <span class="cw-cred">3 cr</span>
-                <span class="cw-badge">Planned</span>
-              </div>
-            </div>
-            <div class="cw-node">
-              <div class="cw-row-top">
-                <span class="cw-code">ECE 317</span>
-                <span class="cw-name">Sensors Laboratory</span>
-                <span class="cw-cred">1 cr</span>
-                <span class="cw-badge">Planned</span>
-              </div>
-            </div>
-            <div class="cw-node">
-              <div class="cw-row-top">
-                <span class="cw-code">ECE 235</span>
-                <span class="cw-name">Quantum and Solid State Physics</span>
-                <span class="cw-cred">3 cr</span>
-                <span class="cw-badge">Planned</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- SKILLS -->
-  <section id="skills" data-section="skills">
-    <div class="container">
-      <p class="sec-label reveal">Skills</p>
-      <h2 class="sec-heading reveal">Technical Skills</h2>
-
-      <div class="skills-grid reveal">
-        <div>
-          <div class="skills-cat-label">Languages</div>
-          <div class="skills-chips"><span class="chip">SystemVerilog</span><span class="chip">Verilog</span><span class="chip">C</span><span class="chip">C++</span><span class="chip">Tcl</span><span class="chip">Python</span><span class="chip">MATLAB</span><span class="chip">RISC-V Assembly</span><span class="chip">IA-32 Assembly</span></div>
-        </div>
-        <div>
-          <div class="skills-cat-label">FPGA &amp; HDL</div>
-          <div class="skills-chips"><span class="chip">Quartus Prime</span><span class="chip">SVA</span><span class="chip">ModelSim</span><span class="chip">Vivado</span><span class="chip">GTKWave</span><span class="chip">Icarus Verilog</span><span class="chip">Static Timing Analysis</span><span class="chip">FPGA Synthesis</span><span class="chip">PPA</span></div>
-        </div>
-        <div>
-          <div class="skills-cat-label">Design Software</div>
-          <div class="skills-chips"><span class="chip">Altium</span><span class="chip">KiCad</span><span class="chip">LTspice</span></div>
-        </div>
-        <div>
-          <div class="skills-cat-label">Embedded</div>
-          <div class="skills-chips"><span class="chip">Linux</span><span class="chip">STM32</span><span class="chip">RP2040</span><span class="chip">AXI4-Lite</span><span class="chip">UART</span><span class="chip">SPI</span><span class="chip">I2C</span><span class="chip">GPIO</span></div>
-        </div>
-        <div>
-          <div class="skills-cat-label">Laboratory</div>
-          <div class="skills-chips"><span class="chip">Oscilloscope</span><span class="chip">DMM</span><span class="chip">Function Generator</span><span class="chip">Power Supply</span><span class="chip">SMT and THT Soldering</span><span class="chip">Breadboarding</span></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- CONTACT -->
-  <section id="contact" data-section="contact">
-    <div class="container">
-      <p class="sec-label reveal">Contact</p>
-      <h2 class="sec-heading reveal">Get in Touch</h2>
-
-      <div>
-        <div class="contact-links reveal">
-          <a href="mailto:rohtak.pat314@gmail.com" class="contact-card">
-            <div class="contact-icon"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#e05c5c" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg></div>
-            <div><div class="contact-platform">Email</div><div class="contact-value">rohtak.pat314@gmail.com</div></div>
-            <svg class="contact-arrow" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-          </a>
-          <a href="https://www.linkedin.com/in/rohtak-patwardhan" target="_blank" rel="noopener" class="contact-card">
-            <div class="contact-icon"><svg width="17" height="17" viewBox="0 0 24 24" fill="#0a66c2"><path d="M20.5 2h-17A1.5 1.5 0 0 0 2 3.5v17A1.5 1.5 0 0 0 3.5 22h17a1.5 1.5 0 0 0 1.5-1.5v-17A1.5 1.5 0 0 0 20.5 2zM8 19H5v-9h3zM6.5 8.25A1.75 1.75 0 1 1 8.3 6.5a1.78 1.78 0 0 1-1.8 1.75zM19 19h-3v-4.74c0-1.42-.6-1.93-1.38-1.93A1.74 1.74 0 0 0 13 14.19a.66.66 0 0 0 0 .14V19h-3v-9h2.9v1.3a3.11 3.11 0 0 1 2.7-1.4c1.55 0 3.36.86 3.36 3.66z"/></svg></div>
-            <div><div class="contact-platform">LinkedIn</div><div class="contact-value">linkedin.com/in/rohtak-patwardhan</div></div>
-            <svg class="contact-arrow" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-          </a>
-          <a href="https://github.com/rohtakpat314" target="_blank" rel="noopener" class="contact-card">
-            <div class="contact-icon"><svg width="17" height="17" viewBox="0 0 24 24" fill="#efefef"><path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.5-1.4-1.3-1.8-1.3-1.8-1-.7.1-.7.1-.7 1.1.1 1.7 1.1 1.7 1.1 1 1.7 2.6 1.2 3.2.9.1-.7.4-1.2.7-1.5-2.6-.3-5.4-1.3-5.4-5.8 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.7 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.5-2.8 5.5-5.4 5.8.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3"/></svg></div>
-            <div><div class="contact-platform">GitHub</div><div class="contact-value">github.com/rohtakpat314</div></div>
-            <svg class="contact-arrow" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-          </a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <footer class="site-footer">Rohtak Patwardhan · EE &amp; CS · UW–Madison</footer>
 </main>
 
-<script src="sky.js"></script>
+<nav class="contact mono r">
+  <a class="u" href="mailto:rohtak.pat314@gmail.com">Email</a>
+  <a class="u" href="https://www.linkedin.com/in/rohtak-patwardhan" target="_blank" rel="noopener">LinkedIn</a>
+  <a class="u" href="https://github.com/rohtakpat314" target="_blank" rel="noopener">GitHub</a>
+</nav>
+
 <script>
-  // ── Scroll to section ─────────────────────────
-  function scrollToSection(id) {
-    document.getElementById(id).scrollIntoView({ behavior: 'smooth' });
-    setActiveLink(id);
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver(es => es.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+    }), { threshold: 0.06, rootMargin: '0px 0px -5% 0px' });
+    document.querySelectorAll('.r').forEach(el => io.observe(el));
   }
-
-  // ── Sidebar nav indicator ─────────────────────
-  function moveIndicator(link) {
-    const track = document.getElementById('nav-track');
-    const indicator = document.getElementById('nav-indicator');
-    const lRect = link.getBoundingClientRect();
-    const tRect = track.getBoundingClientRect();
-    indicator.style.transform = `translate(${lRect.left - tRect.left}px, ${lRect.bottom - tRect.top - 2}px)`;
-    indicator.style.width = `${lRect.width}px`;
-  }
-
-  function setActiveLink(sectionId) {
-    const links = document.querySelectorAll('.s-link');
-    links.forEach(l => l.classList.remove('active'));
-    const active = document.querySelector(`.s-link[data-section="${sectionId}"]`);
-    if (active) { active.classList.add('active'); moveIndicator(active); }
-  }
-
-  function fitBar() {
-    const bar = document.querySelector('.topbar');
-    if (!bar) return;
-    document.documentElement.style.setProperty('--bar-h', bar.offsetHeight + 'px');
-    const active = document.querySelector('.s-link.active');
-    if (active) moveIndicator(active);
-  }
-
-  // ── Scroll spy ────────────────────────────────
-  const sections = document.querySelectorAll('section[data-section]');
-  const spyObs = new IntersectionObserver((entries) => {
-    entries.forEach(e => { if (e.isIntersecting) setActiveLink(e.target.dataset.section); });
-  }, { threshold: 0.25, rootMargin: '-10% 0px -55% 0px' });
-  sections.forEach(s => spyObs.observe(s));
-
-  // ── Reveal on scroll ──────────────────────────
-  const revealObs = new IntersectionObserver((entries) => {
-    entries.forEach((entry, i) => {
-      if (entry.isIntersecting) {
-        setTimeout(() => entry.target.classList.add('shown'), i * 70);
-        revealObs.unobserve(entry.target);
-      }
-    });
-  }, { threshold: 0.07, rootMargin: '0px 0px -30px 0px' });
-  document.querySelectorAll('.reveal').forEach(el => revealObs.observe(el));
-
-  // ── Init indicator position ───────────────────
-  window.addEventListener('load', fitBar);
-  window.addEventListener('resize', fitBar);
-  fitBar();
-
-  // ── Scroll progress ───────────────────────────
-  const scrollFill = document.getElementById('scroll-fill');
-  window.addEventListener('scroll', () => {
-    const pct = window.scrollY / (document.documentElement.scrollHeight - window.innerHeight) * 100;
-    scrollFill.style.width = Math.min(pct, 100) + '%';
-  }, { passive: true });
 </script>
-
 </body>
 </html>
